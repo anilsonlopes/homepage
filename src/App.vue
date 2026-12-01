@@ -29,35 +29,13 @@ const experiments = [
     description: 'Simulador de programação de TV com vídeos do YouTube, grade predefinida, reprodução sincronizada e comerciais autorais.',
     tags: ['Nuxt', 'Vue', 'TypeScript'],
     href: 'https://ytv.quila.dev',
-    repository: 'https://github.com/anilsonlopes/ytv',
+    repository: 'https://github.com/labafero/ytv',
     status: 'no ar',
     color: '#c63228',
     pattern: 'diagonal'
   },
   {
     number: '02',
-    title: 'Ranking',
-    description: 'Ferramenta para criar e compartilhar páginas com listas visuais que simulam rankings.',
-    tags: ['Nuxt', 'Vue', 'Tailwind'],
-    href: 'https://ranking.quila.dev',
-    repository: 'https://github.com/anilsonlopes/ranking',
-    status: 'no ar',
-    color: '#d76b00',
-    pattern: 'grid'
-  },
-  {
-    number: '03',
-    title: 'Toggle',
-    description: 'Aplicativo minimalista para comunicar, sem distrações, se você está disponível ou ocupado.',
-    tags: ['Nuxt', 'PWA', 'Nuxt Content'],
-    href: 'https://toggle.quila.dev',
-    repository: 'https://github.com/anilsonlopes/toggle',
-    status: 'no ar',
-    color: '#007a46',
-    pattern: 'checker'
-  },
-  {
-    number: '04',
     title: 'Live',
     description: 'Experiência focada para assistir ao canal Quila na Twitch, com abertura animada e player imersivo.',
     tags: ['Nuxt 4', 'Vue', 'Twitch'],
@@ -68,23 +46,66 @@ const experiments = [
     pattern: 'cross'
   },
   {
+    number: '03',
+    title: 'Content Directory',
+    description: 'Base de conhecimento sobre engenharia web em Markdown, com acesso para assistentes de IA via MCP.',
+    tags: ['Nuxt Content', 'Nuxt UI', 'MCP'],
+    href: 'https://content-directory.quila.dev',
+    repository: 'https://github.com/anilsonlopes/content-directory',
+    status: 'no ar',
+    color: '#00777c',
+    pattern: 'horizontal'
+  },
+  {
+    number: '04',
+    title: 'Fighting Stick MIDI',
+    description: 'Aplicativo para Windows que transforma um controle arcade em um controlador MIDI para o Ableton Live Lite.',
+    tags: ['Rust', 'SDL2', 'MIDI'],
+    href: 'https://github.com/anilsonlopes/fighting-stick/releases',
+    linkLabel: 'baixar',
+    repository: 'https://github.com/anilsonlopes/fighting-stick',
+    status: 'disponível',
+    color: '#d76b00',
+    pattern: 'grid'
+  },
+  {
     number: '05',
-    title: 'Pseudo',
-    description: 'Protótipo visual de uma plataforma social com órbitas animadas e estrutura de rotas para conversas.',
-    tags: ['Nuxt', 'Vue', 'Motion'],
-    href: 'https://pseudo.quila.studio',
-    repository: 'https://github.com/anilsonlopes/pseudo',
-    status: 'protótipo',
+    title: 'Delupa',
+    description: 'Mapa público do Casal de Lupa que mostra a localização de cada integrante enquanto o compartilhamento está ativo.',
+    tags: ['Nuxt', 'Supabase'],
+    href: 'https://delupa.labafero.com',
+    repository: 'https://github.com/labafero/delupa',
+    status: 'no ar',
+    color: '#007a46',
+    pattern: 'checker'
+  },
+  {
+    number: '06',
+    title: 'Streeetch',
+    description: 'Projeto de uma plataforma para descobrir, contextualizar e compartilhar cenas de filmes e séries.',
+    tags: ['Google Drive', 'Firestore'],
+    repository: 'https://github.com/labafero/streeetch',
+    status: 'em planejamento',
     color: '#1768c4',
     pattern: 'dots'
   },
   {
-    number: '06',
-    title: 'Context Directory',
-    description: 'Base de conhecimento em português, estruturada em Markdown para consumo por agentes de IA.',
-    tags: ['Nuxt 4', 'Docus', 'Markdown'],
-    href: 'https://context-directory.labafero.com',
-    repository: 'https://github.com/anilsonlopes/context-directory',
+    number: '07',
+    title: 'VPN Roleplay',
+    description: 'Ecossistema para roleplay com portal de notícias, redação, overlays para OBS e ferramentas para organizar sessões.',
+    tags: ['Nitro', 'OBS'],
+    repository: 'https://github.com/labafero/vpn',
+    status: 'código público',
+    color: '#7138a8',
+    pattern: 'cross'
+  },
+  {
+    number: '08',
+    title: 'Labafero',
+    description: 'Vitrine de projetos do Labafero.',
+    tags: ['Nuxt 4', 'Vue'],
+    href: 'https://labafero.com/',
+    repository: 'https://github.com/labafero/landing',
     status: 'no ar',
     color: '#00777c',
     pattern: 'horizontal'
@@ -399,12 +420,13 @@ onBeforeUnmount(() => {
               </ul>
               <div class="experiment-actions">
                 <a
+                  v-if="activeExperiment.href"
                   :href="activeExperiment.href"
                   target="_blank"
                   rel="noopener noreferrer"
                   @click="trackExperimentLink('project')"
                 >
-                  visitar <span aria-hidden="true">↗</span>
+                  {{ activeExperiment.linkLabel ?? 'visitar' }} <span aria-hidden="true">↗</span>
                 </a>
                 <a
                   :href="activeExperiment.repository"
